@@ -1,0 +1,40 @@
+- type: entity
+  parent: GasUnaryBase
+  id: !type:CreateVariants
+    values: [ GasPassiveWallVent, GasPassiveWallVentAlt1, GasPassiveWallVentAlt2 ]
+  name: passive wall vent
+  description: It's an open vent.
+  categories: !type:CreateVariants
+    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+  placement:
+    mode: AlignAtmosPipeLayers
+  components:
+  - type: SubFloorHide
+    visibleLayers:
+    - enum.SubfloorLayers.FirstLayer
+  - type: Sprite
+    offset: 0, -0.5
+    drawdepth: WallMountedItems
+    sprite: _Funkystation/Structures/Piping/Atmospherics/wall_vent.rsi # Funky
+    layers:
+    - sprite: !type:CreateVariants
+        values: [  _Funkystation/Structures/Piping/Atmospherics/pipe.rsi,  _Funkystation/Structures/Piping/Atmospherics/pipe_wallmount_alt1.rsi,  _Funkystation/Structures/Piping/Atmospherics/pipe_wallmount_alt2.rsi ] #Funky
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - state: vent_passive
+      map: [ "enum.SubfloorLayers.FirstLayer" ]
+  - type: AtmosPipeLayers
+    pipeLayer: !type:CreateVariants
+      values: [ 0, 1, 2 ]
+  - type: Appearance
+  - type: PipeColorVisuals
+  - type: GasPassiveVent
+#  - type: Construction
+#    graph: !type:CreateVariants
+#      values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
+#    node: passivevent
+  - type: AtmosMonitoringConsoleDevice
+    navMapBlip: GasVentOpening
+  - type: GuideHelp
+    guides:
+    - PassiveVent
