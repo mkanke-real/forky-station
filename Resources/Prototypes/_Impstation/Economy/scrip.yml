@@ -72,6 +72,17 @@
 
 - type: entity
   parent: Scrip
+  id: Scrip50
+  suffix: 50
+  components:
+  - type: Icon
+    sprite: _Impstation/Objects/Economy/scrip.rsi
+    state: scrip
+  - type: Stack
+    count: 50
+
+- type: entity
+  parent: Scrip
   id: Scrip100
   suffix: 100
   components:
